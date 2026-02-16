@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.5rem;
+        
+        /* Medical/Clinical palette - Light mode */
+        --background: 0.98 0 0;
+        --foreground: 0.15 0.01 240;
+        
+        --card: 1 0 0;
+        --card-foreground: 0.15 0.01 240;
+        
+        --popover: 1 0 0;
+        --popover-foreground: 0.15 0.01 240;
+        
+        /* Teal primary for medical/healthcare feel */
+        --primary: 0.55 0.12 195;
+        --primary-foreground: 0.98 0 0;
+        
+        /* Soft gray secondary */
+        --secondary: 0.92 0.01 240;
+        --secondary-foreground: 0.25 0.01 240;
+        
+        --muted: 0.95 0.01 240;
+        --muted-foreground: 0.45 0.01 240;
+        
+        /* Subtle blue accent */
+        --accent: 0.88 0.03 220;
+        --accent-foreground: 0.25 0.01 240;
+        
+        /* Clinical red for destructive */
+        --destructive: 0.55 0.22 25;
+        --destructive-foreground: 0.98 0 0;
+        
+        --border: 0.88 0.01 240;
+        --input: 0.88 0.01 240;
+        --ring: 0.55 0.12 195;
+        
+        --chart-1: 0.55 0.12 195;
+        --chart-2: 0.65 0.15 140;
+        --chart-3: 0.60 0.18 280;
+        --chart-4: 0.70 0.20 60;
+        --chart-5: 0.50 0.15 320;
+    }
+
+    .dark {
+        /* Dark mode - security console aesthetic */
+        --background: 0.12 0.01 240;
+        --foreground: 0.95 0.01 240;
+        
+        --card: 0.16 0.01 240;
+        --card-foreground: 0.95 0.01 240;
+        
+        --popover: 0.14 0.01 240;
+        --popover-foreground: 0.95 0.01 240;
+        
+        /* Bright teal for dark mode */
+        --primary: 0.70 0.15 195;
+        --primary-foreground: 0.12 0.01 240;
+        
+        --secondary: 0.22 0.01 240;
+        --secondary-foreground: 0.90 0.01 240;
+        
+        --muted: 0.20 0.01 240;
+        --muted-foreground: 0.60 0.01 240;
+        
+        --accent: 0.28 0.02 220;
+        --accent-foreground: 0.90 0.01 240;
+        
+        --destructive: 0.60 0.25 25;
+        --destructive-foreground: 0.95 0.01 240;
+        
+        --border: 0.25 0.01 240;
+        --input: 0.25 0.01 240;
+        --ring: 0.70 0.15 195;
+        
+        --chart-1: 0.70 0.15 195;
+        --chart-2: 0.75 0.18 140;
+        --chart-3: 0.68 0.20 280;
+        --chart-4: 0.78 0.22 60;
+        --chart-5: 0.65 0.18 320;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        font-feature-settings: "rlig" 1, "calt" 1;
+    }
+    
+    /* Monospace styling for code/query areas */
+    .font-mono {
+        font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Code', 'Droid Sans Mono', 'Source Code Pro', monospace;
+    }
+}
+
+@layer utilities {
+    /* Custom utility for query console styling */
+    .query-console {
+        @apply font-mono text-sm bg-muted/50 p-4 rounded-lg border border-border;
+    }
+    
+    /* Smooth transitions */
+    .transition-smooth {
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+}

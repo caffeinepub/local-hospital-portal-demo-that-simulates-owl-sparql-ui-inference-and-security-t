@@ -1,0 +1,149 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Guided learning mode, OWL/TTL artifacts, and explainable security simulations",
+  "requirements": [
+    {
+      "id": "REQ-11",
+      "summary": "Add a new Guided Lab / Walkthrough top-level UI area with step-by-step instructions referencing existing panels and expected observations.",
+      "acceptanceCriteria": [
+        "A new top-level navigation entry (tab or equivalent) exists for “Guided Lab / Walkthrough”.",
+        "The walkthrough includes clearly labeled steps that reference the existing app panels (Portal, Query Console, Inference, Security Tests, Graph View).",
+        "Each step includes an action + what the user should observe (e.g., what query appears in history, what results change, what PASS/FAIL means).",
+        "All user-facing text is in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/guidedLab/GuidedLabPanel.tsx",
+          "operation": "create",
+          "description": "Create the Guided Lab / Walkthrough panel UI that renders step-by-step instructions (actions + expected observations) and references the existing app panels. Use shadcn-ui components (e.g., Card, Accordion, Tabs) for structured presentation. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/guidedLab/walkthroughSteps.ts",
+          "operation": "create",
+          "description": "Add a structured, English-only walkthrough content model covering: running locally, logging in, Portal actions, Query Console, Graph View, enabling inference, and running Security Tests; include explicit “action” + “what you should observe” per step."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the new “Guided Lab / Walkthrough” as a top-level TabsTrigger/TabsContent entry and update the tab layout (e.g., grid columns) so it is reachable from navigation. Use existing shadcn-ui Tabs primitives already used in this file. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Provide at least 3 in-app lab modules for OWL/OBO-style semantic-app security testing with objective, prerequisites, repeatable procedure, signals, and technique explanation.",
+      "acceptanceCriteria": [
+        "At least 3 lab modules are available and runnable using the current app UI (no external services required).",
+        "Every lab module includes the five required sections (objective, prerequisites, procedure, signals, technique explanation).",
+        "Procedures reference concrete UI operations that already exist (e.g., running Security Tests, executing a query in Query Console, using Graph filters, toggling inference)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/guidedLab/labModules.ts",
+          "operation": "create",
+          "description": "Define at least 3 lab modules as structured content including the five required sections (objective, prerequisites, procedure, signals, technique explanation). Ensure procedures reference existing UI operations (Portal actions, Query Console execution/history, Inference toggle, Graph filters, Security Tests runs)."
+        },
+        {
+          "path": "frontend/src/features/guidedLab/GuidedLabPanel.tsx",
+          "operation": "modify",
+          "description": "Render the lab modules list and details inside the Guided Lab / Walkthrough panel, ensuring each module clearly shows the five required sections and can be followed using current app UI. Use shadcn-ui components (e.g., Accordion) for module expansion. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Add an Explainability section to each Security Test showing payload/pattern, control expectation vs observed outcome, whether it was frontend validation or backend authorization, and concrete evidence strings.",
+      "acceptanceCriteria": [
+        "Each security test displayed in the Security Tests UI shows an explanation block after execution that includes: (a) attack/payload used, (b) expected control, (c) observed control outcome, (d) whether the control is frontend validation or backend authorization, and (e) the concrete evidence string (validation error text or backend error message).",
+        "If a test outcome is FAIL, the UI clearly indicates what control was missing/ineffective (based on the observed evidence).",
+        "The existing PASS/FAIL behavior remains intact; this change adds explanation without removing current tables/details."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/security/securityTests.ts",
+          "operation": "modify",
+          "description": "Extend the SecurityTestResult shape (and each test’s execute() implementation) to return explainability data: attack/payload (exact input/query pattern), expected control, observed outcome, control location (frontend validation vs backend authorization), and an evidence string sourced from validation error text or backend error message."
+        },
+        {
+          "path": "frontend/src/features/security/SecurityTestsPanel.tsx",
+          "operation": "modify",
+          "description": "Update the Security Tests UI to display an “Explainability” block per executed test in the details section, including payload, expected vs observed control outcome, control location, and evidence string. Preserve existing PASS/FAIL table and details, adding explainability without removing current content. Use existing shadcn-ui components (Card/Alert/Badge/Table) for layout. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Add a downloadable Artifacts section with sample .ttl and .owl files aligned to the app domain, plus in-app instructions for Protégé and example SPARQL queries.",
+      "acceptanceCriteria": [
+        "The repository includes at least two new static files under frontend/public (or a subfolder) that are downloadable via the UI: one .ttl and one .owl.",
+        "The UI provides download links/buttons for the .ttl and .owl files and displays short usage instructions (Protégé open steps + example SPARQL queries as text).",
+        "The artifacts’ entities/terms are consistent with the demo domain used in the app (patients, staff, departments, diagnoses, roles/permissions)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/artifacts/hospital-demo.ttl",
+          "operation": "create",
+          "description": "Add a Turtle artifact containing sample triples consistent with the app’s demo domain (patients, staff, departments, diagnoses, roles/permissions) for learners to download."
+        },
+        {
+          "path": "frontend/public/artifacts/hospital-demo.owl",
+          "operation": "create",
+          "description": "Add an OWL artifact defining a minimal ontology aligned with the app’s demo domain (classes/properties for patients/staff/departments/diagnoses/roles/permissions) for learners to download."
+        },
+        {
+          "path": "frontend/src/features/guidedLab/ArtifactsSection.tsx",
+          "operation": "create",
+          "description": "Create an Artifacts UI section with download links/buttons for the .ttl and .owl files and brief instructions: how to open in Protégé and example SPARQL queries as text against the same conceptual model. Use shadcn-ui components (Card/Button) for presentation. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/guidedLab/GuidedLabPanel.tsx",
+          "operation": "modify",
+          "description": "Wire the ArtifactsSection into the Guided Lab / Walkthrough area as a dedicated “Artifacts” section so the downloads and instructions are discoverable. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Extend in-app examples so Guided Lab can demonstrate realistic semantic-web security scenarios including role boundaries, sensitive vs non-sensitive triples, and an inference-driven visibility story with concrete terms.",
+      "acceptanceCriteria": [
+        "The demo data includes enough triples to illustrate: (1) department membership, (2) at least one sensitive predicate/object concept, and (3) at least one inference-derived relationship that is explained in the Inference panel.",
+        "Guided Lab steps can reference specific example IDs/terms that exist in the dataset (not placeholders).",
+        "No external database or external triplestore is introduced; data remains in-canister/in-app as currently architected."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/guidedLab/walkthroughSteps.ts",
+          "operation": "modify",
+          "description": "Update walkthrough steps to use concrete, existing dataset terms already present in the app (e.g., patient/staff/department identifiers used by the Portal and example queries) and include at least one step where toggling inference changes the learner’s observed relationships/visibility story."
+        },
+        {
+          "path": "frontend/src/features/guidedLab/labModules.ts",
+          "operation": "modify",
+          "description": "Ensure lab module procedures and signals explicitly cover: role/permission boundaries (as demonstrated by Security Tests outcomes), sensitive vs non-sensitive triples (as shown in results/graph), and at least one inference-derived relationship that learners can observe in the Inference/Graph views using concrete terms."
+        },
+        {
+          "path": "frontend/src/features/inference/InferencePanel.tsx",
+          "operation": "modify",
+          "description": "Augment the Inference panel copy/labels to call out at least one concrete inference-derived permission/relationship example (using existing dataset terms) that learners should look for when inference is enabled, without changing the panel’s overall structure. Use existing shadcn-ui components already present. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Expand frontend README with a learner-oriented Learning Path that mirrors the in-app Guided Lab modules and explains local run steps and PASS/FAIL interpretation.",
+      "acceptanceCriteria": [
+        "frontend/README.md contains a new “Learning Path” (or similarly titled) section with an ordered sequence of exercises that match the in-app Guided Lab modules.",
+        "README includes explicit local run instructions (dfx + deploy + generate + pnpm start) and points learners to the Security Tests panel and how to interpret PASS/FAIL.",
+        "All new README content is in English and avoids references to unsupported external integrations/services."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/README.md",
+          "operation": "modify",
+          "description": "Add a “Learning Path” section that mirrors the in-app Guided Lab / Walkthrough and lab modules (ordered exercises), reiterates local run steps (dfx start/deploy/generate + pnpm start), and explains how to use the Security Tests panel and interpret PASS/FAIL and detection signals."
+        }
+      ]
+    }
+  ]
+}

@@ -1,2 +1,3 @@
-# local-hospital-portal-demo-that-simulates-owl-sparql-ui-inference-and-security-t
-Exported from Caffeine project: Local hospital portal demo that simulates OWL/SPARQL UI, inference, and security test cases
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

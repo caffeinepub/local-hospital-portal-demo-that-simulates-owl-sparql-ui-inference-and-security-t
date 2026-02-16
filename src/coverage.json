@@ -1,0 +1,129 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-12T06:55:23.223Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 6,
+    "implemented": 6,
+    "items": [
+      {
+        "id": "REQ-11",
+        "summary": "Add a new “Guided Lab / Walkthrough” area in the UI that teaches users how to use this app as a semantic-web (OWL/SPARQL) security-testing practice environment, including step-by-step instructions for: running locally, logging in, performing Portal actions, using the Query Console, using Graph View, enabling inference, and running Security Tests.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/features/guidedLab/GuidedLabPanel.tsx",
+          "frontend/src/features/guidedLab/walkthroughSteps.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/features/guidedLab/GuidedLabPanel.tsx",
+          "frontend/src/features/guidedLab/walkthroughSteps.ts",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Create in-app lab modules focused on OWL/OBO-style semantic-app security testing. Each module must include: (1) learning objective, (2) prerequisites, (3) a repeatable procedure using this app’s UI, (4) “what to look for” signals in results/history, and (5) a short explanation of the logic/abuse technique being practiced.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/features/guidedLab/labModules.ts",
+          "frontend/src/features/guidedLab/GuidedLabPanel.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/features/guidedLab/labModules.ts",
+          "frontend/src/features/guidedLab/GuidedLabPanel.tsx"
+        ]
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Enhance the Security Tests experience so that each test includes an “Explainability” section that explicitly states: what was vulnerable (the exact input/query pattern), where it was handled (frontend validation vs backend authorization), why it matters, and how the app detected/blocked it (including the specific validation error or backend trap message when applicable).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/features/security/securityTests.ts",
+          "frontend/src/features/security/SecurityTestsPanel.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/features/security/securityTests.ts",
+          "frontend/src/features/security/SecurityTestsPanel.tsx"
+        ]
+      },
+      {
+        "id": "REQ-14",
+        "summary": "Add a downloadable “Artifacts” section that provides sample ontology/data files aligned with the app’s dataset: at minimum one Turtle file (.ttl) and one OWL file (.owl), plus brief in-app instructions on how to open them in Protégé and how a learner could run example SPARQL queries in a SPARQL tool against the same conceptual model.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/public/artifacts/hospital-demo.ttl",
+          "frontend/public/artifacts/hospital-demo.owl",
+          "frontend/src/features/guidedLab/ArtifactsSection.tsx",
+          "frontend/src/features/guidedLab/GuidedLabPanel.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/public/artifacts/hospital-demo.ttl",
+          "frontend/public/artifacts/hospital-demo.owl",
+          "frontend/src/features/guidedLab/ArtifactsSection.tsx",
+          "frontend/src/features/guidedLab/GuidedLabPanel.tsx"
+        ]
+      },
+      {
+        "id": "REQ-15",
+        "summary": "Extend the in-app dataset and/or examples (without changing the overall app structure) so the Guided Lab can demonstrate realistic semantic-web security scenarios: role/permission boundaries, sensitive vs non-sensitive triples, and at least one example where inference changes the effective permissions/visibility story for a learner (even if enforcement remains primarily demonstrative).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/features/guidedLab/walkthroughSteps.ts",
+          "frontend/src/features/guidedLab/labModules.ts",
+          "frontend/src/features/inference/InferencePanel.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/features/guidedLab/walkthroughSteps.ts",
+          "frontend/src/features/guidedLab/labModules.ts",
+          "frontend/src/features/inference/InferencePanel.tsx"
+        ]
+      },
+      {
+        "id": "REQ-16",
+        "summary": "Update documentation for a learner-oriented workflow: expand the existing README with a “Learning Path” section that mirrors the Guided Lab modules, including how to run locally, which tabs to use in which order, and what each security test demonstrates in terms of methodology and detection signals.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/README.md"
+        ],
+        "matchedFiles": [
+          "frontend/README.md"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "build-request.json",
+    "build-template/README.md",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/README.md",
+    "frontend/public/artifacts/hospital-demo.owl",
+    "frontend/public/artifacts/hospital-demo.ttl",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/features/guidedLab/ArtifactsSection.tsx",
+    "frontend/src/features/guidedLab/GuidedLabPanel.tsx",
+    "frontend/src/features/guidedLab/labModules.ts",
+    "frontend/src/features/guidedLab/walkthroughSteps.ts",
+    "frontend/src/features/inference/InferencePanel.tsx",
+    "frontend/src/features/inference/inferenceEngine.ts",
+    "frontend/src/features/security/SecurityTestsPanel.tsx",
+    "frontend/src/features/security/securityTests.ts",
+    "frontend/src/features/session/ProfileSetupDialog.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

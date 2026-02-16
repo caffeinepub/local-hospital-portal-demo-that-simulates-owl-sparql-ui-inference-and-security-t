@@ -1,0 +1,146 @@
+export interface LabModule {
+    id: string;
+    title: string;
+    objective: string;
+    prerequisites: string[];
+    procedure: string[];
+    signals: string[];
+    techniqueExplanation: string;
+}
+
+export const LAB_MODULES: LabModule[] = [
+    {
+        id: 'lab-1',
+        title: 'Lab 1: SPARQL Injection Detection',
+        objective: 'Learn how to identify and test for SPARQL injection vulnerabilities in semantic web applications by attempting to inject malicious SPARQL clauses into user input fields.',
+        prerequisites: [
+            'Logged in to the application with Internet Identity',
+            'Basic understanding of SPARQL query syntax (SELECT, WHERE, UNION, FILTER)',
+            'Familiarity with the Portal and Security Tests panels',
+        ],
+        procedure: [
+            'Navigate to the Security Tests tab',
+            'Locate the three SPARQL injection tests: UNION Attack, Comment Injection, and DELETE Attempt',
+            'Click "Run" on the "SPARQL Injection - UNION Attack" test',
+            'Observe the result: it should show PASS (meaning the attack was blocked)',
+            'Review the "Test Results Details" section to see the exact payload that was attempted: "patient1 } UNION { ?s ?p ?o"',
+            'Note the validation error message in the Details field',
+            'Repeat for the Comment Injection test (payload: "patient1 # comment out rest")',
+            'Repeat for the DELETE Attempt test (payload: "patient1; DELETE WHERE { ?s ?p ?o }")',
+            'Navigate to the Portal tab and manually try entering "patient1 } UNION { ?s ?p ?o" in the Patient ID field',
+            'Click "Search Patient" and observe that the input is rejected before reaching the backend',
+        ],
+        signals: [
+            'PASS result indicates the input validation layer successfully blocked the malicious input',
+            'FAIL result would indicate a vulnerability: the malicious input was accepted',
+            'The Details field shows the exact validation error message (e.g., "Invalid input: UNION keyword detected")',
+            'In the Portal, you should see an error toast or alert when trying to submit malicious input',
+            'No query appears in the Results panel when validation blocks the input',
+        ],
+        techniqueExplanation: 'SPARQL injection is analogous to SQL injection but targets SPARQL endpoints. Attackers inject SPARQL keywords (UNION, FILTER, DELETE, INSERT) to bypass access controls, extract unauthorized data, or modify the triplestore. The UNION keyword is particularly dangerous because it allows combining multiple query patterns, potentially accessing data outside the intended scope. Comment characters (#) can be used to ignore the rest of a query, bypassing security checks. DELETE and INSERT operations can modify or destroy data. Defense: Implement strict input validation that blocks SPARQL keywords, special characters, and excessively long inputs before constructing queries. Use parameterized queries or prepared statements when possible. This app demonstrates frontend validation as the first line of defense.',
+    },
+    {
+        id: 'lab-2',
+        title: 'Lab 2: Authorization Bypass Testing',
+        objective: 'Understand how role-based access control (RBAC) protects sensitive triples and learn to test whether unauthorized users can access restricted data.',
+        prerequisites: [
+            'Logged in to the application',
+            'Understanding of the role hierarchy: admin > doctor > nurse > patient > user > guest',
+            'Familiarity with the Graph View and Security Tests panels',
+        ],
+        procedure: [
+            'Navigate to the Graph View tab',
+            'Observe the triples displayed. Note which ones are marked as "sensitive" (e.g., patient1 hasDiagnosis diabetes)',
+            'Navigate to the Security Tests tab',
+            'Run the "Unauthorized Access - Anonymous Query" test',
+            'Observe the result: it should show PASS (the backend rejected the anonymous request)',
+            'Review the Details section to see the backend authorization error message',
+            'Navigate to the Query Console tab',
+            'Try executing a query like "SELECT * WHERE { <patient2> ?p ?o }"',
+            'If you are logged in as a regular user (not admin/doctor), you should only see non-sensitive triples for patient2',
+            'Log out and try to access the Portal tab',
+            'Observe that the AuthGate component blocks access and shows a login screen',
+        ],
+        signals: [
+            'PASS on the Unauthorized Access test means the backend correctly rejected the anonymous request',
+            'Backend error messages contain "Unauthorized" or "Only admins can view all triples"',
+            'Sensitive triples (sensitive: true) are only visible to admins, doctors, or the data owner',
+            'Non-sensitive triples (sensitive: false) are visible to all authenticated users',
+            'The AuthGate component prevents any app access without authentication',
+            'Query results vary based on your role: admins see everything, regular users see only their own sensitive data',
+        ],
+        techniqueExplanation: 'Authorization bypass vulnerabilities occur when access controls are improperly implemented or can be circumvented. In semantic web applications, this often manifests as: (1) Anonymous access to sensitive triples, (2) Horizontal privilege escalation (user A accessing user B\'s data), (3) Vertical privilege escalation (regular user gaining admin privileges). The backend implements two layers of authorization: (a) Role-based checks (checkAuthorization function) that verify the caller has the required role, (b) Triple-level visibility checks (canViewTriple function) that filter sensitive triples based on ownership and role. Defense: Always authenticate users before granting any access. Implement role-based access control at the backend (never trust frontend checks alone). Filter sensitive data based on the caller\'s identity and role. This app demonstrates both frontend (AuthGate) and backend (canViewTriple) authorization layers.',
+    },
+    {
+        id: 'lab-3',
+        title: 'Lab 3: Inference-Driven Access Control',
+        objective: 'Explore how ontology-based inference can derive new access permissions from base facts and understand the security implications of reasoning engines.',
+        prerequisites: [
+            'Logged in to the application',
+            'Completed Lab 1 and Lab 2',
+            'Understanding of RDF triples and basic ontology concepts',
+            'Familiarity with the Inference and Graph View panels',
+        ],
+        procedure: [
+            'Navigate to the Inference tab',
+            'Review the three inference rules (R1, R2, R3) by expanding each accordion item',
+            'Note R1: "IF ?person memberOf ?dept THEN ?person canAccess ?patient (where ?patient memberOf ?dept)"',
+            'Ensure the "Include Inferred Facts" toggle is OFF (base facts only)',
+            'Observe the "Base Triples" count (e.g., 6 triples)',
+            'Navigate to the Graph View tab and note the total triple count',
+            'Filter by predicate "canAccess" - you should see only explicitly stored canAccess triples (e.g., nurse1 canAccess patient1)',
+            'Navigate back to the Inference tab and toggle "Include Inferred Facts" to ON',
+            'Observe the "Inferred Triples" count increase (e.g., +3 or more derived triples)',
+            'Review the "Derived Facts" table to see which triples were inferred and by which rule',
+            'Navigate back to the Graph View tab',
+            'Filter by predicate "canAccess" again - you should now see additional canAccess triples marked as "Derived"',
+            'For example, if doctor1 is memberOf cardiology and patient1 is memberOf cardiology, you should see a derived triple: doctor1 canAccess patient1 (Rule: R1)',
+        ],
+        signals: [
+            'When inference is OFF: only base triples are visible in Graph View',
+            'When inference is ON: derived triples appear with a "Derived" badge in Graph View',
+            'The Inference panel shows exactly which rule (R1, R2, or R3) generated each derived triple',
+            'Derived canAccess triples represent permissions that are not explicitly stored but are logically implied by department membership',
+            'The triple count in Graph View increases when inference is enabled',
+            'Filtering by "canAccess" predicate shows both explicit and inferred access permissions',
+        ],
+        techniqueExplanation: 'Inference-driven access control uses ontology rules to derive permissions from base facts, reducing the need to explicitly store every access relationship. This is powerful but introduces security considerations: (1) Unintended inference: poorly designed rules may grant unintended access, (2) Inference complexity: complex rule chains can make it difficult to audit who has access to what, (3) Performance: reasoning over large datasets can be slow. The three rules in this app demonstrate common patterns: R1 (department-based access), R2 (role hierarchy - doctors inherit nurse permissions), R3 (transitive relationships - supervision chains). Security implications: Always validate that inferred permissions align with your access control policy. Test edge cases where rules might interact unexpectedly. Consider whether inference should run at query time (dynamic) or be materialized (pre-computed). This app uses client-side inference for demonstration; production systems typically use OWL reasoners (Pellet, HermiT) or SPARQL CONSTRUCT queries. Defense: Carefully design and test inference rules. Audit derived permissions regularly. Consider disabling inference for highly sensitive operations.',
+    },
+    {
+        id: 'lab-4',
+        title: 'Lab 4: Input Validation and Boundary Testing',
+        objective: 'Learn to test input validation controls by submitting edge cases, excessively long inputs, and special characters to identify validation gaps.',
+        prerequisites: [
+            'Logged in to the application',
+            'Familiarity with the Portal and Security Tests panels',
+            'Understanding of input validation concepts',
+        ],
+        procedure: [
+            'Navigate to the Security Tests tab',
+            'Run the "Input Validation - Excessive Length" test',
+            'Observe the result: it should show PASS (input was rejected for being too long)',
+            'Review the Details section to see the maximum allowed length',
+            'Navigate to the Portal tab',
+            'Try entering a very long string (e.g., 500+ characters) in the Patient ID field',
+            'Observe that the input is rejected with a validation error',
+            'Try entering special characters: "patient1; DROP TABLE users--"',
+            'Observe that the semicolon is blocked by validation',
+            'Try entering SPARQL keywords in various cases: "UNION", "union", "UnIoN"',
+            'Observe that validation is case-insensitive and blocks all variations',
+            'Navigate to the Query Console tab',
+            'Try submitting an empty query',
+            'Try submitting a query with only whitespace',
+            'Observe how the application handles these edge cases',
+        ],
+        signals: [
+            'PASS on the Excessive Length test means inputs over the maximum length are rejected',
+            'Validation error messages are specific and informative (e.g., "Input exceeds maximum length of 200 characters")',
+            'Special characters like semicolons, hashes, and quotes are blocked or escaped',
+            'SPARQL keywords are detected regardless of case (UNION, union, UnIoN all blocked)',
+            'Empty or whitespace-only inputs are rejected with appropriate error messages',
+            'Validation happens on the frontend before any backend call is made',
+            'Error messages appear as toasts or inline alerts, not as backend errors',
+        ],
+        techniqueExplanation: 'Input validation is the first line of defense against injection attacks and malformed data. Effective validation includes: (1) Length limits to prevent buffer overflows and DoS attacks, (2) Character whitelisting/blacklisting to block special characters used in injection attacks, (3) Keyword detection to prevent injection of query language keywords, (4) Format validation to ensure inputs match expected patterns (e.g., IDs, dates), (5) Case-insensitive checks to prevent bypasses via case variation. Common validation gaps: (a) Only validating on frontend (can be bypassed), (b) Inconsistent validation across different input fields, (c) Allowing encoded or obfuscated malicious input (e.g., URL encoding, Unicode tricks), (d) Not validating length of combined inputs. Defense: Implement validation on both frontend (for UX) and backend (for security). Use a whitelist approach (allow only known-good patterns) rather than blacklist (block known-bad patterns). Validate all inputs, including those from trusted sources. This app demonstrates frontend validation in inputValidation.ts with checks for length, SPARQL keywords, and special characters. Production systems should also validate on the backend and use parameterized queries.',
+    },
+];

@@ -1,0 +1,48 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-12T06:55:23.219Z",
+  "summary": "Most requested learner-focused features appear implemented: a new Guided Lab area with walkthrough steps, lab modules, artifacts (.ttl/.owl) under frontend/public, expanded README learning path, and security test explainability fields/UI. However, the inference-driven security/permissions example appears internally inconsistent and may not be demonstrable with the provided dataset/rules, which impacts the REQ-15 scenario and the related walkthrough steps.",
+  "missing_requirements": [
+    {
+      "id": "REQ-15",
+      "requirement": "Demo data and inference must support at least one concrete, inference-derived relationship that changes the permissions/visibility story and is explainable in the Inference panel (and referenced by Guided Lab using real IDs/terms).",
+      "reason": "The guided text claims an inferred triple like \"doctor1 canAccess patient1\" derived from Rule R1, but the shown inference rule derives predicate \"hasAccessTo\" (not \"canAccess\"), and the rule requires an \"assignedTo\" triple that is not present in the shown backend initial triples. This makes the described inference/permission scenario potentially not runnable as written.",
+      "evidence": [
+        "frontend/src/features/inference/inferenceEngine.ts (R1 derives predicate 'hasAccessTo' from memberOf+assignedTo; filters for predicate === 'assignedTo')",
+        "frontend/src/features/inference/InferencePanel.tsx (Example text: derived triples like \"doctor1 canAccess patient1\" inferred from Rule R1)",
+        "frontend/src/features/guidedLab/walkthroughSteps.ts (Step 7 expects inferred triple example \"doctor1 canAccess patient1\")",
+        "backend/migration.mo (initialTriples include memberOf and canAccess, but no 'assignedTo' triples shown)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Added social-media icon links/elements in the app footer (Facebook/X/LinkedIn) which are not part of the BuildRequest requirements.",
+      "reason": "The BuildRequest focuses on guided learning, artifacts, explainable security tests, dataset examples, and README updates; social link icons are unrelated.",
+      "evidence": [
+        "frontend/src/App.tsx (imports SiFacebook, SiX, SiLinkedin; footer section shown as modified)"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "frontend-file-summaries.txt",
+    "frontend/README.md",
+    "frontend/public/artifacts/hospital-demo.owl",
+    "frontend/public/artifacts/hospital-demo.ttl",
+    "frontend/src/App.tsx",
+    "frontend/src/features/guidedLab/ArtifactsSection.tsx",
+    "frontend/src/features/guidedLab/GuidedLabPanel.tsx",
+    "frontend/src/features/guidedLab/labModules.ts",
+    "frontend/src/features/guidedLab/walkthroughSteps.ts",
+    "frontend/src/features/inference/InferencePanel.tsx",
+    "frontend/src/features/inference/inferenceEngine.ts",
+    "frontend/src/features/security/SecurityTestsPanel.tsx",
+    "frontend/src/features/security/securityTests.ts",
+    "frontend/src/features/session/ProfileSetupDialog.tsx",
+    "project_state.json"
+  ]
+}

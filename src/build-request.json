@@ -1,0 +1,133 @@
+{
+  "kind": "build_request",
+  "title": "Add guided learning mode, OWL/TTL artifacts, and explainable security simulations for semantic-web testing practice",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-11",
+      "text": "Add a new “Guided Lab / Walkthrough” area in the UI that teaches users how to use this app as a semantic-web (OWL/SPARQL) security-testing practice environment, including step-by-step instructions for: running locally, logging in, performing Portal actions, using the Query Console, using Graph View, enabling inference, and running Security Tests.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "can you guide me through this or help create a best app where i can practice the real simulations.",
+          "- Testing steps approach or methods"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A new top-level navigation entry (tab or equivalent) exists for “Guided Lab / Walkthrough”.",
+        "The walkthrough includes clearly labeled steps that reference the existing app panels (Portal, Query Console, Inference, Security Tests, Graph View).",
+        "Each step includes an action + what the user should observe (e.g., what query appears in history, what results change, what PASS/FAIL means).",
+        "All user-facing text is in English."
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Create in-app lab modules focused on OWL/OBO-style semantic-app security testing. Each module must include: (1) learning objective, (2) prerequisites, (3) a repeatable procedure using this app’s UI, (4) “what to look for” signals in results/history, and (5) a short explanation of the logic/abuse technique being practiced.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "- How to identify the vulns using the tools",
+          "- What the logics abuse and techniques that  we are supposed to understand here etc ?"
+        ]
+      },
+      "acceptanceCriteria": [
+        "At least 3 lab modules are available and runnable using the current app UI (no external services required).",
+        "Every lab module includes the five required sections (objective, prerequisites, procedure, signals, technique explanation).",
+        "Procedures reference concrete UI operations that already exist (e.g., running Security Tests, executing a query in Query Console, using Graph filters, toggling inference)."
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Enhance the Security Tests experience so that each test includes an “Explainability” section that explicitly states: what was vulnerable (the exact input/query pattern), where it was handled (frontend validation vs backend authorization), why it matters, and how the app detected/blocked it (including the specific validation error or backend trap message when applicable).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "explnation how these vulnerabilties where identified like areas that where vulnerable etc ?"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each security test displayed in the Security Tests UI shows an explanation block after execution that includes: (a) attack/payload used, (b) expected control, (c) observed control outcome, (d) whether the control is frontend validation or backend authorization, and (e) the concrete evidence string (validation error text or backend error message).",
+        "If a test outcome is FAIL, the UI clearly indicates what control was missing/ineffective (based on the observed evidence).",
+        "The existing PASS/FAIL behavior remains intact; this change adds explanation without removing current tables/details."
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Add a downloadable “Artifacts” section that provides sample ontology/data files aligned with the app’s dataset: at minimum one Turtle file (.ttl) and one OWL file (.owl), plus brief in-app instructions on how to open them in Protégé and how a learner could run example SPARQL queries in a SPARQL tool against the same conceptual model.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "what are involved like .OWL and .TTL files to run them in teh protege or sparql queries tool"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The repository includes at least two new static files under frontend/public (or a subfolder) that are downloadable via the UI: one .ttl and one .owl.",
+        "The UI provides download links/buttons for the .ttl and .owl files and displays short usage instructions (Protégé open steps + example SPARQL queries as text).",
+        "The artifacts’ entities/terms are consistent with the demo domain used in the app (patients, staff, departments, diagnoses, roles/permissions)."
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Extend the in-app dataset and/or examples (without changing the overall app structure) so the Guided Lab can demonstrate realistic semantic-web security scenarios: role/permission boundaries, sensitive vs non-sensitive triples, and at least one example where inference changes the effective permissions/visibility story for a learner (even if enforcement remains primarily demonstrative).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "Understand in real case scenario how these OWL based apps looks like for teting.",
+          "Provide realistic security-testing simulations focused on OWL/OBO + SPARQL apps"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The demo data includes enough triples to illustrate: (1) department membership, (2) at least one sensitive predicate/object concept, and (3) at least one inference-derived relationship that is explained in the Inference panel.",
+        "Guided Lab steps can reference specific example IDs/terms that exist in the dataset (not placeholders).",
+        "No external database or external triplestore is introduced; data remains in-canister/in-app as currently architected."
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Update documentation for a learner-oriented workflow: expand the existing README with a “Learning Path” section that mirrors the Guided Lab modules, including how to run locally, which tabs to use in which order, and what each security test demonstrates in terms of methodology and detection signals.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "guide to run the test types of tests that we will be ablet to identitfy"
+        ]
+      },
+      "acceptanceCriteria": [
+        "frontend/README.md contains a new “Learning Path” (or similarly titled) section with an ordered sequence of exercises that match the in-app Guided Lab modules.",
+        "README includes explicit local run instructions (dfx + deploy + generate + pnpm start) and points learners to the Security Tests panel and how to interpret PASS/FAIL.",
+        "All new README content is in English and avoids references to unsupported external integrations/services."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor (all logic in backend/main.mo); only add migration.mo if state upgrade is required.",
+    "Do not edit frontend immutable paths: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui/* (compose instead).",
+    "Keep the app locally runnable with dfx + React; do not introduce external databases, third-party auth, WebSockets, or external LLM/API dependencies."
+  ],
+  "nonGoals": [
+    "Implementing a full SPARQL 1.1 parser/engine or integrating a production triplestore (e.g., Fuseki/GraphDB).",
+    "Adding third-party authentication providers beyond Internet Identity.",
+    "Adding real-time chat, push notifications, email/SMS, or any external cloud deployment pipeline."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

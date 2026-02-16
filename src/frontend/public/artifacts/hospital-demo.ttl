@@ -1,0 +1,130 @@
+@prefix : <http://example.org/hospital#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Ontology Declaration
+<http://example.org/hospital> rdf:type owl:Ontology ;
+    rdfs:label "Hospital Portal Ontology" ;
+    rdfs:comment "Demonstration ontology for hospital data management and security testing" .
+
+# Classes
+:Person rdf:type owl:Class ;
+    rdfs:label "Person" ;
+    rdfs:comment "A human individual" .
+
+:Patient rdf:type owl:Class ;
+    rdfs:subClassOf :Person ;
+    rdfs:label "Patient" ;
+    rdfs:comment "A person receiving medical care" .
+
+:Staff rdf:type owl:Class ;
+    rdfs:subClassOf :Person ;
+    rdfs:label "Staff" ;
+    rdfs:comment "A hospital employee" .
+
+:Doctor rdf:type owl:Class ;
+    rdfs:subClassOf :Staff ;
+    rdfs:label "Doctor" ;
+    rdfs:comment "A medical doctor" .
+
+:Nurse rdf:type owl:Class ;
+    rdfs:subClassOf :Staff ;
+    rdfs:label "Nurse" ;
+    rdfs:comment "A registered nurse" .
+
+:Department rdf:type owl:Class ;
+    rdfs:label "Department" ;
+    rdfs:comment "A hospital department" .
+
+:Diagnosis rdf:type owl:Class ;
+    rdfs:label "Diagnosis" ;
+    rdfs:comment "A medical diagnosis" .
+
+:Allergy rdf:type owl:Class ;
+    rdfs:label "Allergy" ;
+    rdfs:comment "A medical allergy" .
+
+# Object Properties
+:memberOf rdf:type owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range :Department ;
+    rdfs:label "member of" ;
+    rdfs:comment "Indicates a person is a member of a department" .
+
+:canAccess rdf:type owl:ObjectProperty ;
+    rdfs:domain :Staff ;
+    rdfs:range :Patient ;
+    rdfs:label "can access" ;
+    rdfs:comment "Indicates a staff member can access a patient's records" .
+
+:hasDiagnosis rdf:type owl:ObjectProperty ;
+    rdfs:domain :Patient ;
+    rdfs:range :Diagnosis ;
+    rdfs:label "has diagnosis" ;
+    rdfs:comment "Indicates a patient has a specific diagnosis" .
+
+:hasAllergy rdf:type owl:ObjectProperty ;
+    rdfs:domain :Patient ;
+    rdfs:range :Allergy ;
+    rdfs:label "has allergy" ;
+    rdfs:comment "Indicates a patient has a specific allergy" .
+
+:supervises rdf:type owl:ObjectProperty ;
+    rdfs:domain :Staff ;
+    rdfs:range :Staff ;
+    rdfs:label "supervises" ;
+    rdfs:comment "Indicates a staff member supervises another" .
+
+# Data Properties
+:sensitive rdf:type owl:DatatypeProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "sensitive" ;
+    rdfs:comment "Indicates whether data is sensitive" .
+
+# Individuals - Departments
+:cardiology rdf:type :Department ;
+    rdfs:label "Cardiology Department" .
+
+:oncology rdf:type :Department ;
+    rdfs:label "Oncology Department" .
+
+# Individuals - Patients
+:patient1 rdf:type :Patient ;
+    rdfs:label "Patient 1" ;
+    :hasDiagnosis :diabetes ;
+    :hasAllergy :penicillin .
+
+:patient2 rdf:type :Patient ;
+    rdfs:label "Patient 2" ;
+    :hasDiagnosis :rare_disease .
+
+# Individuals - Staff
+:doctor1 rdf:type :Doctor ;
+    rdfs:label "Doctor 1" ;
+    :memberOf :cardiology .
+
+:nurse1 rdf:type :Nurse ;
+    rdfs:label "Nurse 1" ;
+    :memberOf :oncology ;
+    :canAccess :patient1 .
+
+# Individuals - Diagnoses
+:diabetes rdf:type :Diagnosis ;
+    rdfs:label "Diabetes" .
+
+:rare_disease rdf:type :Diagnosis ;
+    rdfs:label "Rare Disease" .
+
+# Individuals - Allergies
+:penicillin rdf:type :Allergy ;
+    rdfs:label "Penicillin Allergy" .
+
+# Sensitive Data Annotations
+:patient1 :sensitive "true"^^xsd:boolean .
+:patient2 :sensitive "true"^^xsd:boolean .
+:diabetes :sensitive "true"^^xsd:boolean .
+:rare_disease :sensitive "true"^^xsd:boolean .
+:penicillin :sensitive "true"^^xsd:boolean .
